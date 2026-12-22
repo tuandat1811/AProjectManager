@@ -8,20 +8,13 @@
 </style>
 <link rel="stylesheet" href="menu.css">
 <link rel="stylesheet" href="desk.css"><div id="bar"><strong>◒ Mercury</strong>
-<div id="tools" hidden>
-<button onclick="home()">← Trang chính <kbd>Esc</kbd></button>
-<button onclick="panel('info')">Tổng quan</button>
-<button onclick="panel('log')">Lịch sử</button>
-<button onclick="manual()">Lưu</button>
-<button id="load" onclick="loadHand()">Tải</button>
-<button onclick="panel('menu')">☰ Menu <kbd>M</kbd></button>
-<span id="status" role="status"></span></div>
-<button id="full" onclick="fullscreen()"><span id="fsText">Toàn màn hình</span> <kbd>F</kbd></button></div>
-<div id="lobby"></div>
-<main hidden><header><nav id="hud"></nav></header><div id="warn"></div>
-<div id="computer"><div id="system"><b id="channel"></b><span id="where"></span></div><section><div id="apps"></div><div id="paper"><div id="sender"></div><article id="story"></article></div></section></div>
+<button id="full" onclick="fullscreen()"></button></div>
+<div id="opening" hidden></div><div id="lobby"></div>
+<main hidden><div id="warn"></div>
+<div id="hud" role="group" aria-label="Chỉ số dự án"></div>
+<div id="computer"><div id="system"><b id="channel"></b><span id="where"></span></div><section><div id="paper"><div id="sender"></div><article id="story"></article></div></section><div id="tools" role="group" aria-label="Ứng dụng"></div><span id="status" role="status"></span></div>
 </main>
 <dialog id="pop"></dialog>
-<script src="engine.js"></script><script src="desk.js"></script><script src="ui.js"></script><script src="menu.js"></script></html>
+<script src="contracts.js"></script><script src="engine.js"></script><script src="desk.js"></script><script src="daily.js"></script><script src="ui.js"></script><script src="setup.js"></script><script src="opening.js"></script><script src="menu.js"></script></html>
 
 
