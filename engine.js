@@ -226,5 +226,3 @@ function endingTitle(s){
  return {Failure:'Tờ biên bản còn để ngỏ','Partial Success':'Một quầy được phép mở',Success:'Đơn cuối cùng trong sổ',Outstanding:'Ca sau tự mở quầy'}[result(s)]
 }
 if(typeof module!=='undefined')module.exports={start,next,scene,decide,result,forecast}
-
-

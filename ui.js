@@ -73,5 +73,3 @@ function panel(type){
  pop.innerHTML=`<div class="row"><h2>${{menu:'Menu',info:'Tổng quan',log:'Lịch sử'}[type]}</h2>${control('close','Đóng','pop.close()')}</div>`+text
  pop.showModal();pop.scrollTop=0
 }
-
-

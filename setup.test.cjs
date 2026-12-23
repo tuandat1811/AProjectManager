@@ -1,4 +1,5 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
+require('./build.cjs')
 const nodes={},storage=new Map()
 function node(id){
  return nodes[id]??={dataset:{},classList:{add(){},remove(){},toggle(){}},append(){},parentElement:{},setAttribute(){},close(){},showModal(){}}

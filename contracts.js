@@ -161,7 +161,6 @@ function contractScene(s,c){
  return {who,title,body:body+context,place:key==='morning'?'hall':'office',options}
 }
 
-
 function followupEvent(s){
  if(s.project.kind==='stage'){
   if(s.isolated)return ['Lan','Một câu hát mộc','Từ hôm bạn tách đường tiếng, mình nghe rõ cả ca sĩ ngân nga trước khi ra sân khấu. Cô ấy cho phép dùng mấy giây đó để mở đầu.',

@@ -1,7 +1,15 @@
 const fs=require('node:fs')
-const html=fs.readFileSync('index.html','utf8')
-.replace(/<script src="(\w+\.js)"><\/script>/g,(_,f)=>'<script>'+fs.readFileSync(f,'utf8')+'</script>')
-.replace('<link rel="stylesheet" href="menu.css">',()=>'<style>'+fs.readFileSync('menu.css','utf8').replace('office.png','data:image/png;base64,'+fs.readFileSync('office.png').toString('base64'))+'</style>')
-.replace('<link rel="stylesheet" href="desk.css">',()=>'<style>'+fs.readFileSync('desk.css','utf8').replace(/(office|scenes|prologue|checkout|life|stage|archive|route)\.png/g,f=>'data:image/png;base64,'+fs.readFileSync(f).toString('base64'))+'</style>')
+const text=f=>fs.readFileSync(f,'utf8')
+const data=f=>fs.readFileSync(f).toString('base64')
+// Browsers drop custom properties above about 2 MB, so shared art becomes short blob URLs at load time.
+const shared={}
+const desk=text('desk.css')
+.replace(/(--[\w-]+):url\((\w+\.png)\)/g,(_,name,f)=>{shared[name]=data(f);return name+':none'})
+.replace(/url\((\w+\.png)\)/g,(_,f)=>'url(data:image/png;base64,'+data(f)+')')
+const art=`<script data-art>for(const [name,data] of Object.entries(${JSON.stringify(shared)}))
+document.documentElement.style.setProperty(name,'url('+URL.createObjectURL(new Blob([Uint8Array.from(atob(data),c=>c.charCodeAt(0))],{type:'image/png'}))+')')</script>`
+const html=text('index.html')
+.replace(/<script src="(\w+\.js)"><\/script>/g,(_,f)=>'<script>'+text(f)+'</script>')
+.replace('<link rel="stylesheet" href="menu.css">',()=>'<style>'+text('menu.css')+'</style>')
+.replace('<link rel="stylesheet" href="desk.css">',()=>'<style>'+desk+'</style>'+art)
 fs.writeFileSync('Mercury.html',html)
-
